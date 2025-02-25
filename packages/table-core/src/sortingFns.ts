@@ -70,7 +70,7 @@ function toString(a: any) {
 // Mixed sorting is slow, but very inclusive of many edge cases.
 // It handles numbers, mixed alphanumeric combinations, and even
 // null, undefined, and Infinity
-function compareAlphanumeric(aStr: string, bStr: string) {
+export function compareAlphanumeric(aStr: string, bStr: string) {
   // Split on number groups, but keep the delimiter
   // Then remove falsey split values
   const a = aStr.split(reSplitAlphaNumeric).filter(Boolean)
@@ -107,6 +107,14 @@ function compareAlphanumeric(aStr: string, bStr: string) {
       return 1
     }
     if (bn > an) {
+      return -1
+    }
+
+    // If numbers tie, compare as strings
+    if (aa > bb) {
+      return 1
+    }
+    if (bb > aa) {
       return -1
     }
   }
